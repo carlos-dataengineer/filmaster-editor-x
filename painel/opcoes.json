@@ -1,0 +1,133 @@
+{
+  "briefing": {
+    "obrigatorios": [
+      { "id": "tema", "rotulo": "Sobre o que é o vídeo e qual a mensagem principal?", "tipo": "texto_longo", "exemplo": "3 dicas de produtividade para quem trabalha em casa" },
+      { "id": "publico", "rotulo": "Para quem é (público)?", "tipo": "texto", "exemplo": "Freelancers de 25 a 40 anos" },
+      { "id": "plataforma", "rotulo": "Onde vai ser postado?", "tipo": "texto", "exemplo": "Instagram Reels e TikTok" },
+      { "id": "duracao", "rotulo": "Duração desejada", "tipo": "texto", "exemplo": "30 segundos" },
+      { "id": "cta", "rotulo": "O que a pessoa deve fazer no final?", "tipo": "texto", "exemplo": "Seguir o perfil" }
+    ],
+    "complementares": [
+      { "id": "objetivo", "rotulo": "Objetivo do vídeo", "tipo": "texto", "exemplo": "Vender, educar, engajar, lançar…" },
+      { "id": "tom_de_voz", "rotulo": "Tom de voz da marca", "tipo": "texto", "exemplo": "Direto e bem-humorado" },
+      { "id": "cores", "rotulo": "Cores da marca", "tipo": "texto", "exemplo": "#111111, #F5C451" },
+      { "id": "fontes", "rotulo": "Fontes da marca", "tipo": "texto", "exemplo": "Inter, Playfair Display" },
+      { "id": "evitar", "rotulo": "O que nunca fazer", "tipo": "texto_longo", "exemplo": "Sem emojis, sem cores neon" },
+      { "id": "pastas", "rotulo": "Pastas com seus arquivos (vídeos, áudios, logos)", "tipo": "texto_longo", "exemplo": "D:\\Gravações\\aula3  ·  D:\\Marca\\logos" },
+      { "id": "referencias", "rotulo": "Referências (links ou arquivos)", "tipo": "texto_longo", "exemplo": "https://…  ·  D:\\Referências\\video1.mp4" },
+      { "id": "prazo", "rotulo": "Prazo", "tipo": "texto", "exemplo": "Até sexta" },
+      { "id": "servicos_pagos", "rotulo": "Posso usar serviços pagos (voz premium, IA)?", "tipo": "texto", "exemplo": "Não / Sim, até R$ 50" }
+    ]
+  },
+  "secoes": [
+    {
+      "id": "formato", "titulo": "Formato e acabamento", "icone": "🎞️",
+      "campos": [
+        { "id": "plataformas", "rotulo": "Onde vai postar?", "multipla": true, "opcoes": [
+          { "valor": "reels_tiktok_shorts_9x16", "rotulo": "Reels · TikTok · Shorts (9:16)", "descricao": "Vertical, tela cheia no celular" },
+          { "valor": "feed_4x5", "rotulo": "Feed (4:5)", "descricao": "Ocupa mais espaço no feed do Instagram" },
+          { "valor": "quadrado_1x1", "rotulo": "Quadrado (1:1)", "descricao": "Feed e anúncios" },
+          { "valor": "youtube_16x9", "rotulo": "YouTube (16:9)", "descricao": "Horizontal" },
+          { "valor": "anuncio_meta", "rotulo": "Anúncio Meta (9:16 + 4:5 + 1:1)", "descricao": "Os 3 formatos de uma vez" },
+          { "valor": "stories_9x16", "rotulo": "Stories (9:16)", "descricao": "Vertical, até 60 s por parte" }
+        ]},
+        { "id": "duracao_s", "rotulo": "Duração", "opcoes": [
+          { "valor": 15, "rotulo": "15 s" }, { "valor": 30, "rotulo": "30 s" }, { "valor": 45, "rotulo": "45 s" },
+          { "valor": 60, "rotulo": "60 s" }, { "valor": 90, "rotulo": "90 s" }, { "valor": 150, "rotulo": "2–3 min" }
+        ]},
+        { "id": "acabamento", "rotulo": "Nível de acabamento", "opcoes": [
+          { "valor": "rapido", "rotulo": "⚡ Rápido", "descricao": "Dia a dia: corte, legenda, som e toques de motion" },
+          { "valor": "conteudo", "rotulo": "📚 Conteúdo", "descricao": "Explicativo com roteiro, arte e motion a cada ideia" },
+          { "valor": "anuncio_cinema", "rotulo": "🏆 Anúncio cinema", "descricao": "Padrão premium, todas as etapas e 2 rodadas de QA" },
+          { "valor": "remontagem", "rotulo": "🔁 Remontagem", "descricao": "Recria o estilo de uma referência para o seu tema" }
+        ]},
+        { "id": "aprovacoes", "rotulo": "Quando quer aprovar?", "multipla": true, "opcoes": [
+          { "valor": "roteiro", "rotulo": "Roteiro" }, { "valor": "estilo_storyboard", "rotulo": "Estilo + storyboard" },
+          { "valor": "corte_final", "rotulo": "Corte final" }, { "valor": "todas", "rotulo": "Todas as etapas" }
+        ]}
+      ]
+    },
+    {
+      "id": "voz_e_som", "titulo": "Voz e som", "icone": "🎙️",
+      "campos": [
+        { "id": "locucao", "rotulo": "Tipo de locução", "opcoes": [
+          { "valor": "voz_gravada", "rotulo": "Minha voz já gravada", "descricao": "Usa o áudio das suas pastas" },
+          { "valor": "gravar_agora", "rotulo": "Vou gravar agora", "descricao": "O roteiro vem primeiro; você grava e envia" },
+          { "valor": "voz_clonada_local", "rotulo": "Voz clonada da minha voz", "descricao": "Local (VoiceStudio). Só a sua voz ou com autorização", "instala": true },
+          { "valor": "voz_sintetica_local", "rotulo": "Voz sintética local", "descricao": "Grátis, roda no seu computador", "instala": true },
+          { "valor": "voz_premium", "rotulo": "Voz premium", "descricao": "ElevenLabs e similares — usa créditos da sua conta", "custo": true },
+          { "valor": "sem_locucao", "rotulo": "Sem locução", "descricao": "Texto na tela + trilha" }
+        ]},
+        { "id": "estilo_locucao", "rotulo": "Estilo da locução", "opcoes": [
+          { "valor": "energetica", "rotulo": "Energética", "descricao": "Vendas e ganchos fortes" },
+          { "valor": "conversa", "rotulo": "Conversa natural", "descricao": "Jeito de criador falando com amigo" },
+          { "valor": "calma", "rotulo": "Calma e confiante", "descricao": "Institucional, premium" },
+          { "valor": "documental", "rotulo": "Documental", "descricao": "Explicativo, narrador" },
+          { "valor": "trailer", "rotulo": "Narrador de trailer", "descricao": "Anúncio cinematográfico" },
+          { "valor": "nao_se_aplica", "rotulo": "Não se aplica" }
+        ]},
+        { "id": "timbre", "rotulo": "Timbre", "opcoes": [
+          { "valor": "masculina", "rotulo": "Masculina" }, { "valor": "feminina", "rotulo": "Feminina" },
+          { "valor": "neutra", "rotulo": "Neutra" }, { "valor": "nao_se_aplica", "rotulo": "Não se aplica" }
+        ]},
+        { "id": "velocidade", "rotulo": "Velocidade da fala", "opcoes": [
+          { "valor": "lenta", "rotulo": "Mais lenta" }, { "valor": "natural", "rotulo": "Natural" }, { "valor": "rapida", "rotulo": "Rápida" }
+        ]},
+        { "id": "trilha", "rotulo": "Trilha", "opcoes": [
+          { "valor": "energetica", "rotulo": "Energética / batida" }, { "valor": "emocional", "rotulo": "Emocional / inspiradora" },
+          { "valor": "corporativa", "rotulo": "Corporativa / limpa" }, { "valor": "tensao", "rotulo": "Tensão / trailer" },
+          { "valor": "musica_do_usuario", "rotulo": "Minha música" }, { "valor": "sem_trilha", "rotulo": "Sem trilha" }
+        ]},
+        { "id": "efeitos_sonoros", "rotulo": "Efeitos sonoros", "opcoes": [
+          { "valor": "sutis", "rotulo": "Sutis", "descricao": "Só nas transições" }, { "valor": "medios", "rotulo": "Médios", "descricao": "Transições + destaques" },
+          { "valor": "intensos", "rotulo": "Intensos", "descricao": "Alta energia, ~1 por segundo" }, { "valor": "nenhum", "rotulo": "Nenhum" }
+        ]}
+      ]
+    },
+    {
+      "id": "visual", "titulo": "Visual e edição", "icone": "🎨",
+      "campos": [
+        { "id": "estilo", "rotulo": "Estilo visual", "opcoes": [
+          { "valor": "referencia", "rotulo": "Igual à referência", "descricao": "Segue a técnica do vídeo que você enviou" },
+          { "valor": "minimalista_premium", "rotulo": "Minimalista premium" }, { "valor": "tech_escuro", "rotulo": "Tech escuro com brilho" },
+          { "valor": "editorial_papel", "rotulo": "Editorial / papel" }, { "valor": "cinematografico", "rotulo": "Cinematográfico" },
+          { "valor": "divertido", "rotulo": "Divertido e colorido" }, { "valor": "corporativo", "rotulo": "Corporativo limpo" }
+        ]},
+        { "id": "ritmo", "rotulo": "Ritmo da edição", "opcoes": [
+          { "valor": "calmo", "rotulo": "Calmo", "descricao": "5–6 s por plano" }, { "valor": "dinamico", "rotulo": "Dinâmico", "descricao": "3–4 s por plano" },
+          { "valor": "frenetico", "rotulo": "Frenético", "descricao": "1–2 s por plano" }
+        ]},
+        { "id": "legendas", "rotulo": "Legendas", "opcoes": [
+          { "valor": "palavra_a_palavra", "rotulo": "Palavra a palavra com destaque" }, { "valor": "frase_por_linha", "rotulo": "Frase por linha" },
+          { "valor": "palavras_chave", "rotulo": "Só palavras-chave grandes" }, { "valor": "sem_legenda", "rotulo": "Sem legenda" }
+        ]},
+        { "id": "midia_ia", "rotulo": "Imagens e vídeos com IA", "opcoes": [
+          { "valor": "nao_usar", "rotulo": "Não usar", "descricao": "Só seu material e gráficos" },
+          { "valor": "so_imagens", "rotulo": "Só imagens", "descricao": "Pode usar créditos da sua conta", "custo": true },
+          { "valor": "imagens_e_videos", "rotulo": "Imagens e vídeos", "descricao": "Usa créditos da sua conta", "custo": true },
+          { "valor": "caso_a_caso", "rotulo": "Decidir caso a caso", "descricao": "Pergunto antes de cada geração" }
+        ]}
+      ]
+    },
+    {
+      "id": "ajustes_finos", "titulo": "Ajustes finos", "icone": "🎚️", "opcional": true,
+      "campos": [
+        { "id": "intensidade_motion", "rotulo": "Intensidade de motion graphics", "opcoes": [
+          { "valor": "leve", "rotulo": "Leve", "descricao": "Zooms e títulos" }, { "valor": "media", "rotulo": "Média", "descricao": "Ilustração a cada ideia" },
+          { "valor": "alta", "rotulo": "Alta", "descricao": "Cena animada o tempo todo" }
+        ]},
+        { "id": "cor_destaque", "rotulo": "Cor de destaque", "opcoes": [
+          { "valor": "marca", "rotulo": "Da marca" }, { "valor": "dourado", "rotulo": "Dourado" }, { "valor": "violeta", "rotulo": "Violeta" },
+          { "valor": "vermelho", "rotulo": "Vermelho" }, { "valor": "verde", "rotulo": "Verde" }
+        ]},
+        { "id": "posicao_legenda", "rotulo": "Posição da legenda", "opcoes": [
+          { "valor": "centro_baixo", "rotulo": "Centro-baixo" }, { "valor": "centro", "rotulo": "Centro" }, { "valor": "topo", "rotulo": "Topo" }
+        ]},
+        { "id": "estilo_cta", "rotulo": "Estilo do CTA", "opcoes": [
+          { "valor": "cartao_final", "rotulo": "Cartão final com botão" }, { "valor": "texto_seta", "rotulo": "Texto + seta" },
+          { "valor": "falado_texto", "rotulo": "Falado + texto" }, { "valor": "sutil", "rotulo": "Sutil, só no fim" }
+        ]}
+      ]
+    }
+  ]
+}

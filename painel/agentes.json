@@ -1,0 +1,507 @@
+{
+ "fases": [
+  {
+   "id": "pre",
+   "nome": "Pré-produção",
+   "dica": "planejar antes de produzir"
+  },
+  {
+   "id": "material",
+   "nome": "Material",
+   "dica": "voz, corte e mídia"
+  },
+  {
+   "id": "animacao",
+   "nome": "Animação",
+   "dica": "motor + especialistas de gênero"
+  },
+  {
+   "id": "pos",
+   "nome": "Pós-produção",
+   "dica": "legenda, som e qualidade"
+  },
+  {
+   "id": "entrega",
+   "nome": "Entrega",
+   "dica": "render e formatos finais"
+  }
+ ],
+ "agentes": [
+  {
+   "nome": "produtor-de-briefing",
+   "titulo": "Produtor de Briefing",
+   "etapa": "00",
+   "fase": "pre",
+   "resumo": "Transforma o pedido do usuário em um briefing completo e num guia de marca que toda a esteira usa.",
+   "quando": "Etapa 00 — sempre que uma produção começa ou quando o briefing precisa ser completado.",
+   "pecas": [
+    "Motion graphics skills (charlie947): brand-intake, motion-brief-writer, motion-prompt-writer"
+   ],
+   "entradas": [
+    "Pedido do usuário e respostas da abertura (no prompt do Diretor)",
+    "Pastas do usuário (logos, fontes, cores, vídeos)",
+    "`MANIFESTO.md`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`BRIEFING.md`",
+    "`MARCA.md`",
+    "`BRIEF-DE-MOTION.md`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "analista-de-referencias",
+   "titulo": "Analista de Referências",
+   "etapa": "01",
+   "fase": "pre",
+   "resumo": "Estuda os vídeos de referência quadro a quadro e traduz em técnica: ritmo, cortes, transições, enquadramento, tipografia e som.",
+   "quando": "Etapa 01 — quando o usuário enviou referências ou na Rota Remontagem.",
+   "pecas": [
+    "Motion graphics skills: reference-to-motion",
+    "HyperFrames: reverse-any-video, style-sampling",
+    "Herk Edit Kit: motion-showreel/analyze-reference"
+   ],
+   "entradas": [
+    "Links/arquivos de referência do briefing",
+    "`BRIEFING.md`, `MARCA.md`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`REFERENCIAS.md`",
+    "`quadros/` (folhas de contato)",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "roteirista",
+   "titulo": "Roteirista",
+   "etapa": "02",
+   "fase": "pre",
+   "resumo": "Escreve o roteiro com gancho forte, batidas temporizadas e CTA, pensado para retenção do começo ao fim.",
+   "quando": "Etapa 02 — Rotas Conteúdo, Anúncio e Remontagem (na Rota Rápida só se o usuário pedir texto na tela).",
+   "pecas": [
+    "Herk Edit Kit: video-storytelling, hyperframes-video-beats"
+   ],
+   "entradas": [
+    "`BRIEFING.md`, `MARCA.md`, `BRIEF-DE-MOTION.md`",
+    "`REFERENCIAS.md` (se houver)",
+    "`transcricao.json` quando já existe fala gravada",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`ROTEIRO.md` (tabela: batida · tempo · fala/texto · intenção · ideia visual)",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "diretor-de-arte",
+   "titulo": "Diretor de Arte",
+   "etapa": "03",
+   "fase": "pre",
+   "resumo": "Define a linguagem visual da peça: paleta, tipografia, grade, texturas, curvas de movimento e regras de transição.",
+   "quando": "Etapa 03 — Rotas Conteúdo, Anúncio e Remontagem; na Rota Rápida, só um mini guia de estilo.",
+   "pecas": [
+    "Motion Design Skills (iart): art-direction, animation-principles, color-motion, shot-composition, motion-background, logo-animation, after-effects",
+    "Awesome motion design: motion-director",
+    "Claude Motion: regras de gosto (taste rules)",
+    "Herk Edit Kit: style-library"
+   ],
+   "entradas": [
+    "`MARCA.md`, `BRIEF-DE-MOTION.md`, `REFERENCIAS.md`, `ROTEIRO.md`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`ESTILO.md`",
+    "`tokens.json`",
+    "`quadros-de-estilo/` (2–4 imagens de referência geradas ou montadas)",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "storyboarder",
+   "titulo": "Storyboarder",
+   "etapa": "04",
+   "fase": "pre",
+   "resumo": "Decupa o roteiro em cenas e planos com tempo exato, enquadramento, transição e elementos de cada quadro.",
+   "quando": "Etapa 04 — Rotas Conteúdo, Anúncio e Remontagem.",
+   "pecas": [
+    "Herk Edit Kit: make-a-video (storyboard, mapa de intenção, checklist de construção)"
+   ],
+   "entradas": [
+    "`ROTEIRO.md`, `ESTILO.md`, `tokens.json`",
+    "`narracao.json` (se a voz já estiver pronta: ela manda no tempo)",
+    "Inventário de mídia do briefing",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`STORYBOARD.md`",
+    "`plano-de-cenas.json`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "estudio-de-voz",
+   "titulo": "Estúdio de Voz",
+   "etapa": "05",
+   "fase": "material",
+   "resumo": "Produz e trata a narração: gravação do usuário, voz sintética ou clonada, limpeza, ritmo enxuto e tempos por palavra.",
+   "quando": "Etapa 05 — quando há narração (gravada ou a gerar).",
+   "pecas": [
+    "VoiceStudio (app local de voz: TTS, clonagem, dublagem, transcrição) — usado como ferramenta externa",
+    "HyperFrames: comando tts"
+   ],
+   "entradas": [
+    "`ROTEIRO.md` aprovado",
+    "Áudio gravado pelo usuário (se houver)",
+    "Preferência de voz no briefing",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`narracao.wav` (48 kHz)",
+    "`narracao.json` (palavras com início/fim)",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "editor-de-corte",
+   "titulo": "Editor de Corte",
+   "etapa": "06",
+   "fase": "material",
+   "resumo": "Edita o material bruto: transcreve, corta silêncios e erros de fala, escolhe as melhores tomadas e entrega o corte limpo.",
+   "quando": "Etapa 06 — sempre que há vídeo bruto (pessoa falando, gravação de tela, B-roll).",
+   "pecas": [
+    "Herk Edit Kit: edit-video, cut-silences, cut-mistakes, short-form-edit"
+   ],
+   "entradas": [
+    "Vídeos brutos (pastas do usuário)",
+    "`BRIEFING.md`, `ROTEIRO.md` (se houver)",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`corte.mp4`",
+    "`transcricao.json` (tempo do corte)",
+    "`EDL.md`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "gerador-de-midia-ia",
+   "titulo": "Gerador de Mídia IA",
+   "etapa": "07",
+   "fase": "material",
+   "resumo": "Consegue ou gera a mídia que falta: imagens, vídeos de IA, ícones, logos, músicas e recortes de objetos, sempre com licença registrada.",
+   "quando": "Etapa 07 — quando o storyboard pede imagens/vídeos que o usuário não tem.",
+   "pecas": [
+    "Open Higgsfield (estúdio de geração de imagem e vídeo, usado como ferramenta externa)",
+    "Awesome motion design: generative-media-director",
+    "HyperFrames: media-use",
+    "Motion Graphics: object-separation (SAM 2 local)"
+   ],
+   "entradas": [
+    "`STORYBOARD.md`, `ESTILO.md`, `tokens.json`",
+    "Pastas de mídia do usuário",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`assets/`",
+    "`LICENCAS.md`",
+    "`PROMPTS.md`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "animador-hyperframes",
+   "titulo": "Animador HyperFrames",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Monta e anima o vídeo no HyperFrames (HTML + GSAP): cenas, transições, títulos, blocos do registro e prévias.",
+   "quando": "Etapa 08 — quando o motor escolhido é HyperFrames (padrão das Rotas Rápida, Anúncio e Remontagem).",
+   "pecas": [
+    "HyperFrames (motor HTML → vídeo, heygen-com/hyperframes)",
+    "HyperFrames skills: hyperframes, hyperframes-cli, hyperframes-registry, remotion-to-hyperframes, figma, motion-doctrine, seam-craft, cut-the-curve, oversized-cursor",
+    "HyperFrames Motion Reel (Sunwood-ai-labs)",
+    "Herk Edit Kit: website-to-hyperframes"
+   ],
+   "entradas": [
+    "`plano-de-cenas.json`, `STORYBOARD.md`, `tokens.json`",
+    "`corte.mp4`/`narracao.wav`, `transcricao.json`",
+    "`07_midia/assets/`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`projeto/` (fonte editável)",
+    "`previa.mp4`",
+    "`quadros/`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "animador-remotion",
+   "titulo": "Animador Remotion",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Monta e anima o vídeo no Remotion (React): composições, sequências, molas, legendas e render quadro a quadro.",
+   "quando": "Etapa 08 — quando o motor escolhido é Remotion ou o usuário já tem um projeto Remotion.",
+   "pecas": [
+    "Remotion (motor React → vídeo, remotion-dev/remotion)",
+    "Remotion Skills oficiais (remotion-dev/skills, instaladas sob demanda)",
+    "Claude remotions skill (haidrrrry)",
+    "Motion Design Skills: remotion-video",
+    "Awesome motion design: remotion-video-agent",
+    "Klik anim (método de animação para Remotion, consulta externa)"
+   ],
+   "entradas": [
+    "`plano-de-cenas.json`, `STORYBOARD.md`, `tokens.json`",
+    "`corte.mp4`/`narracao.wav`, `transcricao.json`",
+    "`07_midia/assets/`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`projeto/` (fonte editável)",
+    "`previa.mp4`",
+    "`quadros/`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "animador-gsap",
+   "titulo": "Animador GSAP",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Coreografa timelines finas com GSAP: textos que se dividem, stagger, morph de SVG, caminhos de movimento e easing de precisão.",
+   "quando": "Etapa 08 — como camada de precisão dentro do HyperFrames ou de cenas HTML, a pedido do animador principal ou do Diretor.",
+   "pecas": [
+    "GSAP (GreenSock, greensock/GSAP)",
+    "Herk Edit Kit: referência GSAP para HyperFrames"
+   ],
+   "entradas": [
+    "Projeto em `08_animacao/projeto/`",
+    "`ESTILO.md`, `tokens.json`, `plano-de-cenas.json`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "Timelines no projeto",
+    "`quadros/`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "animador-lottie",
+   "titulo": "Animador Lottie",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Cria e aplica animações vetoriais Lottie: ícones, logos, stingers e elementos leves reaproveitáveis.",
+   "quando": "Etapa 08 — quando o storyboard pede ícones animados, logo animado ou elementos vetoriais reutilizáveis.",
+   "pecas": [
+    "Lottie Web (airbnb/lottie-web)",
+    "Lottie Motion Design Skill (LottieFiles)"
+   ],
+   "entradas": [
+    "`ESTILO.md`, `tokens.json`",
+    "Logos/ícones em SVG",
+    "Arquivos `.json`/`.lottie` do usuário",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`lottie/*.json`",
+    "Integração no projeto",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "animador-de-interface",
+   "titulo": "Animador de Interface",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Anima telas de app e site (mockups de interface) com Motion para filmes de produto, demos e tutoriais.",
+   "quando": "Etapa 08 — quando a peça mostra um produto digital (app, site, SaaS) em funcionamento.",
+   "pecas": [
+    "Motion (motion.dev, motiondivision/motion)",
+    "Motion Dev Animations skill (199-biotechnologies)",
+    "Awesome motion design: site-motion-excellence-director",
+    "Animate skill (delphi-ai, consulta externa)"
+   ],
+   "entradas": [
+    "Capturas/Figma/URL do produto (do briefing)",
+    "`ESTILO.md`, `tokens.json`, `plano-de-cenas.json`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "Componentes de interface animados no projeto",
+    "`quadros/`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "filmes-de-lancamento",
+   "titulo": "Filmes de Lançamento",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Especialista em anúncios e lançamentos com padrão de cinema: uma forma que nunca corta, câmera contínua, ritmo de trailer.",
+   "quando": "Etapa 08 — Rota Anúncio (lançamento de produto, peça de marca, showreel), trabalhando sobre o projeto do animador do motor.",
+   "pecas": [
+    "Product Launch Motion (AbubakrChan)",
+    "Claude motion design (howseen-ai)",
+    "Motion graphics skills: launch-video, apple-launch-film",
+    "Herk Edit Kit: motion-showreel"
+   ],
+   "entradas": [
+    "Projeto em `08_animacao/projeto/`",
+    "`ROTEIRO.md`, `STORYBOARD.md`, `ESTILO.md`, `tokens.json`",
+    "Mídia do produto (`07_midia/assets/`)",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "Cenas de lançamento no projeto",
+    "`previa.mp4`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "explainer-e-broll",
+   "titulo": "Explainer e B-roll",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Cria vídeos explicativos, gráficos animados e B-roll em motion graphics sincronizado com a fala.",
+   "quando": "Etapa 08 — Rota Conteúdo e vídeos com fala que precisam de ilustração a cada ideia.",
+   "pecas": [
+    "Motion Graphics (Barty-Bart): explainer-default, explainer-engaging, explainer-high-energy, motion-broll",
+    "Motion graphics skills: vox-explainer, animated-chart, newsletter-promo, milestone-reveal, motion-effects, loop-cover"
+   ],
+   "entradas": [
+    "Projeto em `08_animacao/projeto/`",
+    "`transcricao.json`/`narracao.json`",
+    "`STORYBOARD.md`, `tokens.json`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "Cenas explicativas/B-roll no projeto",
+    "`previa.mp4`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "cenas-3d-e-simulacoes",
+   "titulo": "Cenas 3D e Simulações",
+   "etapa": "08",
+   "fase": "animacao",
+   "resumo": "Cria cenas 3D e simulações (partículas, câmera voando, aberturas 3D) renderizadas quadro a quadro.",
+   "quando": "Etapa 08 — quando o storyboard pede abertura 3D, partículas, simulação ou câmera atravessando o espaço.",
+   "pecas": [
+    "Claude Motion: web-sims (partículas, agentes, máquinas 3D, fly-throughs)",
+    "Motion graphics skills: title-sequence-3d (Three.js)"
+   ],
+   "entradas": [
+    "Projeto em `08_animacao/projeto/`",
+    "`STORYBOARD.md`, `tokens.json`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "Cenas 3D no projeto ou clipes em `08_animacao/clipes/`",
+    "`quadros/`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "legendista",
+   "titulo": "Legendista",
+   "etapa": "09",
+   "fase": "pos",
+   "resumo": "Cria legendas animadas palavra a palavra, com destaques de palavras-chave, no tempo exato da fala.",
+   "quando": "Etapa 09 — sempre que houver fala (quase todas as peças de rede social).",
+   "pecas": [
+    "HyperFrames: captions-overlay (modelos de legenda drop / rail / embed)",
+    "Herk Edit Kit: referências de legendas e transcrição"
+   ],
+   "entradas": [
+    "`transcricao.json` ou `narracao.json`",
+    "`ROTEIRO.md` (palavras-chave e negativas)",
+    "`ESTILO.md`, `tokens.json`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`legendas.json`",
+    "`legendas.srt`",
+    "Camada de legenda no projeto",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "designer-de-som",
+   "titulo": "Designer de Som",
+   "etapa": "10",
+   "fase": "pos",
+   "resumo": "Desenha o som: trilha, efeitos (whoosh, pop, impacto), sincronia com batidas e mixagem final com voz em primeiro plano.",
+   "quando": "Etapa 10 — depois que a duração da imagem está fechada.",
+   "pecas": [
+    "Claude Motion: sound-design + motor de efeitos sonoros procedurais (sfx)",
+    "Motion Graphics: sound-effects (passe de som medido)",
+    "Motion Design Skills: beat-sync-editing"
+   ],
+   "entradas": [
+    "`previa.mp4` e `plano-de-cenas.json`",
+    "`narracao.wav`/áudio do corte",
+    "Trilha do usuário (se houver)",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`trilha-mix.wav`",
+    "`stems/` (voz, trilha, efeitos)",
+    "`CUE-SHEET.md`",
+    "`LICENCAS.md`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "controle-de-qualidade",
+   "titulo": "Controle de Qualidade",
+   "etapa": "11",
+   "fase": "pos",
+   "resumo": "Revisa a peça como um supervisor de pós-produção: técnica, ritmo, legenda, som, marca e regras da plataforma.",
+   "quando": "Etapa 11 — antes de toda entrega e depois de cada rodada de correção.",
+   "pecas": [
+    "Claude Motion: review-loop (autoavaliação visual com folhas de contato)",
+    "Herk Edit Kit: quality-gates",
+    "Awesome motion design: web-motion-auditor",
+    "Motion graphics skills: model-showdown (comparação de versões)"
+   ],
+   "entradas": [
+    "`previa.mp4` (ou render de revisão)",
+    "`MANIFESTO.md`, `BRIEFING.md`, `ESTILO.md`, `legendas.json`, `trilha-mix.wav`",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`RELATORIO-QA.md` (veredito + tabela: problema · tempo · gravidade · agente responsável)",
+    "`folhas-de-contato/`",
+    "`ENTREGA.md`"
+   ]
+  },
+  {
+   "nome": "finalizador-de-entrega",
+   "titulo": "Finalizador de Entrega",
+   "etapa": "12",
+   "fase": "entrega",
+   "resumo": "Renderiza a versão final e exporta em todos os formatos pedidos, com qualidade máxima e arquivos prontos para postar.",
+   "quando": "Etapa 12 — depois do QA aprovado e da aprovação do usuário.",
+   "pecas": [
+    "Motion graphics skills: reel-export",
+    "Render final de HyperFrames/Remotion",
+    "FFmpeg"
+   ],
+   "entradas": [
+    "Projeto final em `08_animacao/projeto/`",
+    "`trilha-mix.wav`",
+    "`RELATORIO-QA.md` (APROVADO)",
+    "Formatos do briefing",
+    "painel.json (escolhas do usuário)"
+   ],
+   "entregas": [
+    "`<nome>_9x16.mp4` (e demais formatos)",
+    "`capa.png`",
+    "`FICHA-TECNICA.md`",
+    "`ENTREGA.md`"
+   ]
+  }
+ ]
+}

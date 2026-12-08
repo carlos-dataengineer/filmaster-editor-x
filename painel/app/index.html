@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FILMASTER_EDITOR X — Painel de Criação</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <img src="icon.svg" alt="" width="40" height="40">
+      <div>
+        <h1>FILMASTER_EDITOR X</h1>
+        <p class="sub">Painel de Criação · <span id="nome-producao">carregando…</span></p>
+      </div>
+    </div>
+    <div class="progresso-geral" title="Etapas concluídas">
+      <span id="progresso-texto">—</span>
+      <div class="barra"><div id="progresso-barra"></div></div>
+    </div>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button role="tab" data-aba="briefing" aria-selected="true">📝 Briefing</button>
+    <button role="tab" data-aba="painel">🎛️ Painel de Produção</button>
+    <button role="tab" data-aba="arquitetura">🧠 Arquitetura dos Agentes</button>
+    <button role="tab" data-aba="producao">🏭 Produção</button>
+    <button role="tab" data-aba="entregas">📦 Entregas</button>
+  </nav>
+
+  <main>
+    <!-- BRIEFING -->
+    <section id="aba-briefing" class="aba ativa" role="tabpanel">
+      <div class="cabecalho-aba">
+        <h2>Briefing</h2>
+        <p>O briefing é <b>obrigatório</b>. <b>Quanto mais completo, melhor a entrega</b> — cada detalhe deixa o vídeo mais fiel ao que você imagina.</p>
+      </div>
+      <div class="medidor">
+        <div class="medidor-texto"><span id="briefing-pct">0%</span> completo <span id="briefing-dica" class="dica"></span></div>
+        <div class="barra grande"><div id="briefing-barra"></div></div>
+      </div>
+      <form id="form-briefing" autocomplete="off">
+        <h3>Essencial <span class="tag obrig">obrigatório</span></h3>
+        <div id="campos-obrigatorios" class="grade-campos"></div>
+        <h3>Para uma entrega ainda melhor <span class="tag">recomendado</span></h3>
+        <div id="campos-complementares" class="grade-campos"></div>
+        <div class="acoes">
+          <button type="submit" class="botao primario">Salvar briefing</button>
+          <span id="briefing-status" class="status-salvar"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="aba-painel" class="aba" role="tabpanel">
+      <div class="cabecalho-aba">
+        <h2>Painel de Produção</h2>
+        <p>Escolha os detalhes do vídeo. A opção com <span class="selo-rec">★ Recomendado</span> é a que combina com o seu briefing — é só confirmar ou trocar.</p>
+        <div class="acoes">
+          <button id="usar-recomendados" class="botao">★ Usar todas as recomendações</button>
+        </div>
+      </div>
+      <div id="secoes-painel"></div>
+      <div class="rodape-fixo">
+        <div id="painel-resumo" class="resumo-curto"></div>
+        <button id="salvar-painel" class="botao primario">Confirmar painel</button>
+        <span id="painel-status" class="status-salvar"></span>
+      </div>
+    </section>
+
+    <!-- ARQUITETURA -->
+    <section id="aba-arquitetura" class="aba" role="tabpanel">
+      <div class="cabecalho-aba">
+        <h2>Arquitetura dos Agentes</h2>
+        <p>O <b>Diretor</b> orquestra a esteira: cada especialista recebe a tarefa na sua vez, entrega na sua pasta e passa o resultado adiante. As cores mostram o andamento desta produção em tempo real. Clique num agente para ver o que ele faz.</p>
+        <div class="legenda">
+          <span class="ponto st-pendente"></span>pendente
+          <span class="ponto st-em_andamento"></span>em andamento
+          <span class="ponto st-aguardando"></span>aguardando você
+          <span class="ponto st-entregue"></span>entregue
+          <span class="ponto st-aprovado"></span>aprovado
+          <span class="ponto st-refazer"></span>refazer
+          <span class="ponto st-na"></span>não se aplica
+        </div>
+      </div>
+      <div class="diretor-no" id="no-diretor">
+        <div class="pulso"></div>
+        <strong>🎬 Diretor</strong>
+        <span>entende o pedido · escolhe rota e motor · distribui tarefas · confere entregas · fala com você</span>
+      </div>
+      <div class="esteira" id="esteira"></div>
+      <aside id="detalhe-agente" class="detalhe" hidden></aside>
+    </section>
+
+    <!-- PRODUÇÃO -->
+    <section id="aba-producao" class="aba" role="tabpanel">
+      <div class="cabecalho-aba">
+        <h2>Produção</h2>
+        <p>Acompanhe cada etapa. Quando uma etapa estiver <b>aguardando você</b>, aprove ou peça ajuste aqui ou no chat.</p>
+      </div>
+      <ol id="linha-do-tempo" class="linha-do-tempo"></ol>
+      <h3>Prévias</h3>
+      <div id="previas" class="galeria"></div>
+    </section>
+
+    <!-- ENTREGAS -->
+    <section id="aba-entregas" class="aba" role="tabpanel">
+      <div class="cabecalho-aba">
+        <h2>Entregas</h2>
+        <p>Os vídeos finais aparecem aqui quando a etapa 12 terminar.</p>
+      </div>
+      <div id="lista-entregas" class="galeria"></div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

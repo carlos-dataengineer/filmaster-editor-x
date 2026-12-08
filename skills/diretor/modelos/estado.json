@@ -1,0 +1,21 @@
+{
+  "_comentario": "Espelho do MANIFESTO.md em formato de máquina. Só o Diretor edita. O Painel de Criação lê este arquivo a cada 4 s para mostrar o andamento.",
+  "rota": "rapido | conteudo | anuncio_cinema | remontagem",
+  "motor": "hyperframes | remotion",
+  "etapa_atual": "02",
+  "etapas": [
+    { "id": "00", "etapa": "Briefing", "agente": "produtor-de-briefing", "status": "entregue", "entrega": "00_briefing/BRIEFING.md" },
+    { "id": "01", "etapa": "Referências", "agente": "analista-de-referencias", "status": "não se aplica", "entrega": "" },
+    { "id": "02", "etapa": "Roteiro", "agente": "roteirista", "status": "aguardando aprovação", "entrega": "02_roteiro/ROTEIRO.md" },
+    { "id": "03", "etapa": "Direção de arte", "agente": "diretor-de-arte", "status": "pendente", "entrega": "" },
+    { "id": "04", "etapa": "Storyboard", "agente": "storyboarder", "status": "pendente", "entrega": "" },
+    { "id": "05", "etapa": "Voz", "agente": "estudio-de-voz", "status": "pendente", "entrega": "" },
+    { "id": "06", "etapa": "Corte", "agente": "editor-de-corte", "status": "pendente", "entrega": "" },
+    { "id": "07", "etapa": "Mídia IA", "agente": "gerador-de-midia-ia", "status": "pendente", "entrega": "" },
+    { "id": "08", "etapa": "Animação", "agente": "animador-hyperframes + explainer-e-broll", "status": "pendente", "entrega": "" },
+    { "id": "09", "etapa": "Legendas", "agente": "legendista", "status": "pendente", "entrega": "" },
+    { "id": "10", "etapa": "Som", "agente": "designer-de-som", "status": "pendente", "entrega": "" },
+    { "id": "11", "etapa": "QA", "agente": "controle-de-qualidade", "status": "pendente", "entrega": "" },
+    { "id": "12", "etapa": "Entrega", "agente": "finalizador-de-entrega", "status": "pendente", "entrega": "" }
+  ]
+}

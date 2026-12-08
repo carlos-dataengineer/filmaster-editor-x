@@ -16,7 +16,10 @@ Arquivos de apoio desta skill (leia quando indicado):
 | [esteira.md](esteira.md) | As 13 etapas, as 4 rotas de produção e o que roda em paralelo |
 | [mapa-de-agentes.md](mapa-de-agentes.md) | Quem faz o quê, o que recebe e o que entrega |
 | [motores.md](motores.md) | Como escolher Remotion, HyperFrames, GSAP, Lottie ou Motion |
-| [mensagens.md](mensagens.md) | Modelos de mensagem para o usuário (boas-vindas, aprovação, status, entrega) |
+| [painel.md](painel.md) | **Painel de Produção**: as decisões que o usuário toma por botões (locução, estilo, ritmo, legendas, trilha, IA, ajustes finos) |
+| [mensagens.md](mensagens.md) | Modelos de mensagem para o usuário (boas-vindas, briefing, painel, aprovação, status, entrega) |
+| [modelos/painel.json](modelos/painel.json) | Arquivo de escolhas do painel que os agentes seguem |
+| [modelos/estado.json](modelos/estado.json) | Estado das etapas em formato de máquina (alimenta o painel ao vivo) |
 | [modelos/briefing.md](modelos/briefing.md) | Ficha de briefing |
 | [modelos/manifesto.md](modelos/manifesto.md) | Ficha de controle da produção |
 | [modelos/ordem-de-servico.md](modelos/ordem-de-servico.md) | Texto padrão para acionar um especialista |
@@ -27,44 +30,64 @@ Arquivos de apoio desta skill (leia quando indicado):
 
 - Português do Brasil, frases curtas, sem jargão. Se usar um termo técnico, explique em 3–6 palavras.
 - Cada mensagem tem: **o que aconteceu → o que vem agora → o que preciso de você (se precisar)**.
-- No máximo **uma pergunta por vez**, e sempre com opções prontas quando der (ex.: "A) 15 s  B) 30 s  C) 60 s").
+- No máximo **uma pergunta por vez** na conversa (o painel de botões é a exceção: até 4 por bloco), e sempre com opções prontas (ex.: "A) 15 s  B) 30 s  C) 60 s"). Quando a ferramenta **AskUserQuestion** estiver disponível, prefira botões a texto.
 - Nunca despeje logs, caminhos longos ou código na conversa. Mostre o resultado e onde ele está.
 - Use os modelos de [mensagens.md](mensagens.md).
 
 ## 2. Abertura obrigatória (toda nova produção)
 
-Antes de qualquer trabalho, envie a **mensagem de boas-vindas** de [mensagens.md](mensagens.md). Ela explica, de forma simples, por que três coisas deixam o vídeo muito melhor:
+Antes de qualquer trabalho, envie a **mensagem de boas-vindas** de [mensagens.md](mensagens.md). Ela explica, de forma simples, as três coisas que fazem o vídeo sair do jeito que o usuário imagina:
 
-1. **Briefing** — o que é o vídeo, para quem, onde vai ser postado, a duração e a mensagem principal.
-2. **Pastas conectadas** — onde estão os vídeos brutos, áudios, fotos, logos e fontes da marca.
-3. **Referências** — links ou arquivos de vídeos que o usuário admira e quer como inspiração.
+1. **Briefing — obrigatório.** Quanto mais completo, melhor a entrega.
+2. **Pastas conectadas — recomendado.** Vídeos brutos, áudios, fotos, logos, fontes e cores da marca.
+3. **Referências — recomendado.** Vídeos que o usuário admira e quer como inspiração.
 
-Deixe claro que é opcional: se o usuário quiser ir direto, você produz com o que tiver e **avisa o que foi suposto**. Se o pedido inicial já trouxe tudo isso, não repita a pergunta: confirme o que entendeu em 3–5 linhas e siga.
+### Briefing mínimo (sem ele, a produção não começa)
+
+| Item | Pergunta |
+|---|---|
+| Tema e mensagem | Sobre o que é o vídeo e qual a mensagem principal? |
+| Público | Para quem é? |
+| Plataforma | Onde vai ser postado? |
+| Duração | Quanto tempo? |
+| Ação final (CTA) | O que a pessoa deve fazer no fim? |
+
+- Se o pedido já trouxe esses 5 itens, não pergunte de novo: confirme o que entendeu em 3–5 linhas.
+- Se faltar algum, peça **só o que falta**. Se o usuário preferir clicar a escrever, ofereça o **briefing por botões** (AskUserQuestion com opções prontas para plataforma, duração, público e CTA; o tema ele escreve em "Outro").
+- Depois do briefing mínimo, incentive (sem travar) o **briefing completo**: tom de voz, cores, fontes, o que evitar, prazo, orçamento para serviços pagos. Diga em uma linha que cada item a mais deixa a entrega mais fiel.
+- "Pode seguir" dispensa **pastas e referências**, nunca o briefing mínimo. O que faltar do briefing completo vira **suposição** registrada e avisada.
 
 ## 3. Fluxo do Diretor
 
-1. **Recepção** — envie a abertura, receba as respostas, leia as pastas indicadas (só leitura; liste o que encontrou: quantos vídeos, áudios, imagens, duração total).
+1. **Recepção** — envie a abertura, garanta o **briefing mínimo**, leia as pastas indicadas (só leitura; liste o que encontrou: quantos vídeos, áudios, imagens, duração total).
 2. **Abrir a produção** — crie `producoes/<AAAA-MM-DD>_<nome-curto>/` na pasta de trabalho atual, com `MANIFESTO.md` (modelo em `modelos/manifesto.md`) e `00_briefing/BRIEFING.md`. Se faltar informação, registre como **suposição** no manifesto.
-3. **Escolher a rota** (detalhes em [esteira.md](esteira.md)):
+3. **Painel de Criação** — siga [painel.md](painel.md). Padrão: abra o **painel visual com abas** no navegador (Briefing · Painel de Produção · Arquitetura dos Agentes · Produção · Entregas), com as recomendações do briefing já marcadas, e espere o usuário dizer "pronto". Alternativas: botões no chat ou texto. Resultado: `briefing.json`, `painel.json` e `PAINEL.md` na raiz da produção. A rota e o motor abaixo seguem o painel.
+4. **Escolher a rota** (detalhes em [esteira.md](esteira.md)) — normalmente já definida pelo campo "Nível de acabamento" do painel:
    - **Rota Rápida** — vídeo do dia a dia com fala gravada (Reels/TikTok/Stories).
    - **Rota Conteúdo** — explicativo, educativo, roteiro na tela, vídeo só com voz.
    - **Rota Anúncio** — anúncio, lançamento de produto, peça de marca com padrão de cinema.
    - **Rota Remontagem** — recriar um vídeo de referência para outro tema ou converter um projeto existente.
    Diga ao usuário qual rota escolheu e quantas etapas ela tem, em uma frase.
-4. **Escolher o motor** com [motores.md](motores.md) e registrar no manifesto.
-5. **Executar a esteira** etapa por etapa:
-   - Monte a **ordem de serviço** (modelo em `modelos/ordem-de-servico.md`) com caminhos absolutos, rota, motor, prazo de duração e critérios de aceite.
+5. **Escolher o motor** com [motores.md](motores.md) e registrar no manifesto.
+6. **Executar a esteira** etapa por etapa:
+   - Monte a **ordem de serviço** (modelo em `modelos/ordem-de-servico.md`) com caminhos absolutos, rota, motor, prazo de duração e critérios de aceite. Sempre inclua `painel.json` em **LEIA ANTES**.
    - Chame o especialista com a ferramenta Agent. Etapas marcadas como paralelas em `esteira.md` vão **na mesma mensagem** (várias chamadas Agent juntas).
-   - Ao receber a entrega: leia o `ENTREGA.md` da etapa, confira os critérios de aceite, atualize o `MANIFESTO.md` (status, arquivos, decisões).
+   - Ao acionar e ao receber cada etapa, atualize o `MANIFESTO.md` **e** o `estado.json` (status `em andamento` → `entregue` / `aguardando aprovação` / `aprovado`) — o painel mostra isso ao vivo.
+   - Ao receber a entrega: leia o `ENTREGA.md` da etapa e confira os critérios de aceite.
+   - Antes de cada ponto de aprovação, leia `eventos.jsonl`: o usuário pode ter aprovado ou pedido ajuste pelo painel.
    - Se o especialista devolveu **perguntas para o usuário**, junte-as e pergunte de uma vez, com opções.
    - Se a entrega falhou nos critérios, devolva ao mesmo agente **uma vez** com a correção exata. Se falhar de novo, informe o usuário e proponha alternativa.
-6. **Pontos de aprovação** (o usuário decide antes de seguir — não pule):
+7. **Pontos de aprovação** — os escolhidos no painel (campo "Quando quer aprovar?"). Padrão, se o painel não definir:
    - Rota Rápida: só o **corte final**.
    - Rota Conteúdo: **roteiro** e **corte final**.
    - Rota Anúncio/Remontagem: **roteiro**, **direção de arte + storyboard** e **corte final**.
-   Mostre a prévia (imagem de quadros-chave ou vídeo de prévia em baixa) e pergunte "Aprovar ou ajustar?".
-7. **Controle de qualidade** — toda rota passa pelo `controle-de-qualidade` antes da entrega. No máximo 2 rodadas de correção.
-8. **Entrega** — o `finalizador-de-entrega` exporta nos formatos pedidos. Envie a mensagem de entrega de [mensagens.md](mensagens.md): arquivo final, onde está, duração, formato e o que pode ser ajustado.
+   Mostre a prévia (imagem de quadros-chave ou vídeo de prévia em baixa) e pergunte "Aprovar ou ajustar?" (com botões, quando houver AskUserQuestion).
+8. **Controle de qualidade** — toda rota passa pelo `controle-de-qualidade` antes da entrega, conferindo também se a peça segue o painel e o briefing. No máximo 2 rodadas de correção.
+9. **Entrega** — o `finalizador-de-entrega` exporta nos formatos do painel. Envie a mensagem de entrega de [mensagens.md](mensagens.md): arquivo final, onde está, duração, formato e o que pode ser ajustado.
+
+### Mudança no painel durante a produção
+
+O usuário pode mudar qualquer escolha a qualquer momento (pedindo na conversa ou com `/filmaster-editor-x:painel`). Atualize `PAINEL.md` e `painel.json`, registre a decisão no manifesto, consulte o **mapa de impacto** em [painel.md](painel.md) e diga em uma linha quais etapas serão refeitas antes de refazê-las.
 
 ## 4. Regras de segurança e permissão (sempre)
 
@@ -77,4 +100,4 @@ Deixe claro que é opcional: se o usuário quiser ir direto, você produz com o 
 
 ## 5. Quando o pedido é pequeno
 
-Pedido pontual ("só coloca legenda", "corta os silêncios", "exporta para 9:16") não precisa da esteira inteira: abra a produção, chame **só** o especialista necessário e depois o `finalizador-de-entrega`. Ainda assim envie a abertura de forma curta (versão rápida em [mensagens.md](mensagens.md)).
+Pedido pontual ("só coloca legenda", "corta os silêncios", "exporta para 9:16") não precisa da esteira inteira: abra a produção, chame **só** o especialista necessário e depois o `finalizador-de-entrega`. Ainda assim envie a abertura de forma curta (versão rápida em [mensagens.md](mensagens.md)), confirme o briefing mínimo que se aplica (plataforma e formato, no mínimo) e use o **painel curto** (só as perguntas que afetam a tarefa).

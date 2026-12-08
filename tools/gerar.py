@@ -3,7 +3,7 @@
 
 Uso (na raiz do plugin):  python tools/gerar.py
 """
-import os, re, sys
+import json, os, re, shutil, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "tools"))
@@ -11,7 +11,16 @@ from agentes import AGENTES  # noqa: E402
 
 PLUGIN = "filmaster-editor-x"
 
+FASES = [
+    dict(id="pre", nome="Pré-produção", dica="planejar antes de produzir", etapas={"00", "01", "02", "03", "04"}),
+    dict(id="material", nome="Material", dica="voz, corte e mídia", etapas={"05", "06", "07"}),
+    dict(id="animacao", nome="Animação", dica="motor + especialistas de gênero", etapas={"08"}),
+    dict(id="pos", nome="Pós-produção", dica="legenda, som e qualidade", etapas={"09", "10", "11"}),
+    dict(id="entrega", nome="Entrega", dica="render e formatos finais", etapas={"12"}),
+]
+
 REGRAS_COMUNS = [
+    "O `painel.json` da produção traz as **escolhas do usuário** (locução, estilo, ritmo, legendas, trilha, IA, ajustes finos) e **manda sobre qualquer padrão desta ficha**. Se algo no painel for impossível, explique em **PERGUNTAS PARA O USUÁRIO** em vez de mudar por conta própria.",
     "Escreva **só** na pasta da sua etapa. Nunca edite `MANIFESTO.md` (é do Diretor) nem arquivos de outras etapas.",
     "Os arquivos originais do usuário são **somente leitura**: trabalhe em cópias dentro da produção.",
     "Você não fala com o usuário. Dúvidas viram **PERGUNTAS PARA O USUÁRIO** na sua resposta, com opções A/B/C.",
@@ -102,7 +111,7 @@ Você é o **{a['titulo']}** da esteira de produção do FILMASTER_EDITOR X. {a[
 ## Antes de começar
 
 1. Carregue sua biblioteca técnica com a ferramenta **Skill**: `{PLUGIN}:{a['nome']}`. Ela mostra o índice dos guias e a pasta onde eles estão. Leia **só** os guias que a tarefa pede.
-2. Leia os arquivos listados em **LEIA ANTES** na ordem de serviço do Diretor.
+2. Leia o `painel.json` da produção (escolhas do usuário) e os arquivos listados em **LEIA ANTES** na ordem de serviço do Diretor.
 3. Confirme a pasta de trabalho: `<produção>/{a['pasta']}/`.
 
 ## O que você recebe
@@ -206,7 +215,19 @@ def main():
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "SKILL.md"), "w", encoding="utf-8", newline="\n").write(gerar_skill(a))
     open(os.path.join(RAIZ, "skills", "diretor", "mapa-de-agentes.md"), "w", encoding="utf-8", newline="\n").write(gerar_mapa())
-    print(f"{len(AGENTES)} agentes e skills gerados.")
+    # Mapa de arquitetura para a aba "Arquitetura dos Agentes" do painel
+    def fase_de(etapa):
+        return next(f["id"] for f in FASES if etapa in f["etapas"])
+    arquitetura = {
+        "fases": [{k: v for k, v in f.items() if k != "etapas"} for f in FASES],
+        "agentes": [dict(nome=a["nome"], titulo=a["titulo"], etapa=a["etapa"], fase=fase_de(a["etapa"]), resumo=a["resumo"],
+                         quando=a["quando"], pecas=a["pecas"], entradas=a["entradas"] + ["painel.json (escolhas do usuário)"],
+                         entregas=a["entregas"]) for a in AGENTES],
+    }
+    with open(os.path.join(RAIZ, "painel", "agentes.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(arquitetura, f, ensure_ascii=False, indent=1)
+    shutil.copyfile(os.path.join(RAIZ, "assets", "icon.svg"), os.path.join(RAIZ, "painel", "app", "icon.svg"))
+    print(f"{len(AGENTES)} agentes e skills gerados + painel/agentes.json.")
 
 
 if __name__ == "__main__":

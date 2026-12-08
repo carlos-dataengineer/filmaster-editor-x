@@ -6,29 +6,80 @@ Regras: frases curtas, sem jargão, uma pergunta por vez, opções prontas. Troq
 
 ## 1. Boas-vindas (início de toda produção)
 
-> 🎬 **FILMASTER_EDITOR X — vamos produzir seu vídeo.**
+> 🎬 **FILMASTER_EDITOR X — sua equipe completa de edição está pronta.**
 >
-> Para o resultado ficar do jeito que você imagina, me envie estas 3 coisas. Quanto mais completo, mais personalizado fica o vídeo.
+> Para o vídeo sair do jeito que você imagina, preciso de 3 coisas. **Quanto mais completo o briefing, melhor a entrega.**
 >
-> **1. Briefing** — responda o que souber:
+> **1. Briefing (obrigatório)** — responda:
 > - Sobre o que é o vídeo e qual a mensagem principal?
 > - Para quem é (público)?
 > - Onde vai ser postado? (Instagram, TikTok, YouTube, anúncio pago…)
 > - Duração desejada? (ex.: 15 s, 30 s, 60 s)
 > - Qual ação a pessoa deve fazer no final? (seguir, comprar, comentar, clicar no link…)
 >
-> **2. Pastas** — me diga onde estão seus arquivos:
+> ➕ *Para uma entrega ainda mais fiel:* tom de voz da marca, cores, fontes, o que evitar, prazo e se posso usar serviços pagos.
+>
+> **2. Pastas (recomendado)** — onde estão seus arquivos:
 > - Vídeos brutos e áudios gravados
 > - Fotos, logos e fontes da marca
-> - Cores da marca (se tiver)
 >
-> **3. Referências** — links ou arquivos de vídeos que você gosta e quer como inspiração (estilo, ritmo, legendas, transições).
+> **3. Referências (recomendado)** — links ou arquivos de vídeos que você gosta (estilo, ritmo, legendas, transições).
 >
-> Não tem tudo agora? Sem problema: me diga **"pode seguir"** e eu produzo com o que tiver, avisando o que precisei supor.
+> Depois disso, abro o **Painel de Criação** no seu navegador: lá você completa o briefing, escolhe o tipo de locução, o estilo, o ritmo, as legendas e a trilha (a opção que combina com o seu briefing já vem marcada) e acompanha cada agente trabalhando.
+>
+> Prefere responder o briefing clicando em vez de escrever? Diga **"briefing por botões"**.
 
 ### Versão curta (pedidos pequenos)
 
-> 🎬 Certo! Para fazer isso eu preciso de: **<o arquivo / a pasta>**. Se quiser um resultado mais personalizado, me envie também um briefing rápido e referências. Ou diga **"pode seguir"**.
+> 🎬 Certo! Para fazer isso eu preciso de: **<o arquivo / a pasta>** e de saber **onde o vídeo vai ser postado**. Se quiser um resultado mais personalizado, me envie também um briefing rápido e referências.
+
+### Falta briefing
+
+> 📝 **Só falta isto para eu começar:** <itens que faltam do briefing mínimo>.
+> Quanto mais detalhes, melhor fica a entrega. Se preferir, digo **opções prontas** para você só escolher.
+
+---
+
+## 1b. Painel de Produção
+
+### Painel de Criação aberto (painel visual)
+
+> 🎛️ **Seu Painel de Criação está aberto no navegador:** <link>
+>
+> - **📝 Briefing** — confira e complete. Quanto mais completo, melhor a entrega.
+> - **🎛️ Painel de Produção** — escolha locução, estilo, ritmo, legendas e trilha. A opção ★ **Recomendado** já combina com o seu briefing.
+> - **🧠 Arquitetura dos Agentes** — veja a equipe e quem está trabalhando agora.
+> - **🏭 Produção** e **📦 Entregas** — prévias, aprovações e os vídeos finais.
+>
+> Quando terminar, volte aqui e diga **"pronto"**. O painel roda só no seu computador.
+
+### Abertura do painel (botões no chat)
+
+> 🎛️ **Painel de Produção.** Agora você escolhe os detalhes do vídeo em 3 blocos rápidos (formato · voz e som · visual). A opção marcada **(Recomendado)** é a que combina com o seu briefing — é só confirmar ou trocar.
+
+### Resumo do painel (depois das escolhas)
+
+> 🎛️ **Seu painel ficou assim:**
+>
+> | | Escolha |
+> |---|---|
+> | Plataforma | <…> |
+> | Duração | <…> |
+> | Acabamento | <…> |
+> | Locução | <tipo · estilo · timbre> |
+> | Trilha · Efeitos | <…> · <…> |
+> | Visual · Ritmo | <…> · <…> |
+> | Legendas | <…> |
+> | Mídia com IA | <…> |
+> | Ajustes finos | <… ou "recomendados"> |
+>
+> <Se houver> ⚠️ **Atenção:** <escolha que custa, instala algo ou conflita com o briefing>.
+>
+> **Confirmar painel** ou **mudar algo**? Você pode mudar depois com `/filmaster-editor-x:painel`.
+
+### Mudança no painel
+
+> 🎛️ **Painel atualizado:** <campo> agora é **<nova escolha>**. Vou refazer: <etapas afetadas>. O resto continua como está.
 
 ---
 

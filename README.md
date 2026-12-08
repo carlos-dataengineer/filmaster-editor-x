@@ -5,8 +5,8 @@
 <h1 align="center">FILMASTER_EDITOR X</h1>
 
 <p align="center">
-  <b>Um estúdio de vídeo inteiro dentro do Claude Code.</b><br>
-  Um <b>Diretor</b> orquestra <b>20 agentes especialistas</b> numa esteira de produção — do Reels do dia a dia ao anúncio com padrão de cinema.
+  <b>Uma equipe completa de edição de vídeos que cuida de cada parte da edição, com foco em performance e na geração de vídeos inteligentes, altamente fora da curva dos padrões comuns.</b><br>
+  Um <b>Diretor</b> orquestra <b>20 agentes especialistas</b> numa esteira de produção, com um <b>Painel de Criação</b> visual — do Reels do dia a dia ao anúncio com padrão de cinema.
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@ Você descreve o vídeo que quer. O **Diretor** entende o pedido, monta o plano 
 - 🎯 **Para quem:** criadores, social media, agências e empresas que querem vídeos bem feitos sem montar uma equipe.
 - 🎬 **O que produz:** Reels, TikTok, Shorts, vídeos explicativos, vídeos só com voz, anúncios, lançamentos de produto, peças de marca.
 - 🧠 **Como:** 21 agentes de IA + os melhores motores de vídeo por código (HyperFrames, Remotion, GSAP, Lottie, Motion).
+- 🎛️ **Você no controle:** um Painel de Criação no navegador onde você passa o briefing, faz as escolhas importantes (tipo de locução, estilo, ritmo, legendas, trilha) e vê cada agente trabalhando.
 
 ## Instalação — um comando
 
@@ -64,7 +65,9 @@ Opcional: Python 3.10+ com `faster-whisper` (transcrição local), [VoiceStudio]
 
 Ou simplesmente peça: *"Quero um Reels de 30 segundos sobre…"* — o Diretor entra em ação.
 
-**2. Envie as 3 coisas que deixam o vídeo personalizado**
+**2. Envie o briefing (obrigatório) — quanto mais completo, melhor a entrega**
+
+O plugin sempre pede o briefing antes de começar e explica, em mensagens curtas e simples, o que enviar:
 
 | | O que enviar | Por que importa |
 |---|---|---|
@@ -74,9 +77,11 @@ Ou simplesmente peça: *"Quero um Reels de 30 segundos sobre…"* — o Diretor 
 
 Não tem tudo? Diga **"pode seguir"**: o Diretor produz com o que tiver e avisa o que precisou supor.
 
-**3. Aprove nos pontos-chave** — o Diretor mostra prévias e pergunta *"Aprovar ou ajustar?"* no roteiro, no estilo/storyboard e no corte final.
+**3. Faça as escolhas no Painel de Criação** — o Diretor abre o painel no navegador, já com a opção recomendada para o seu briefing marcada. Ajuste o que quiser e diga **"pronto"** no chat.
 
-**Acompanhar:** `/filmaster-editor-x:status` mostra em que etapa está cada produção.
+**4. Aprove nos pontos-chave** — o Diretor mostra prévias e pergunta *"Aprovar ou ajustar?"* no roteiro, no estilo/storyboard e no corte final.
+
+**Acompanhar:** `/filmaster-editor-x:painel` reabre o Painel de Criação · `/filmaster-editor-x:status` mostra em que etapa está cada produção.
 
 ### Exemplos de pedido
 
@@ -85,6 +90,22 @@ Edita o vídeo da pasta D:\Gravações\aula3.mp4 num Reels de 45 s com legenda p
 Cria um anúncio de 30 s para o lançamento do meu app (prints em D:\App\telas). Referência: https://… Estilo premium, escuro.
 Transforma esta narração (D:\Voz\episodio2.wav) num vídeo explicativo com motion graphics para o YouTube Shorts.
 ```
+
+## Painel de Criação
+
+Um painel inteligente com abas, aberto no seu navegador para cada produção:
+
+| Aba | O que você faz |
+|---|---|
+| 📝 **Briefing** | Preenche os 5 itens obrigatórios (tema, público, plataforma, duração, CTA) e os recomendados (tom de voz, cores, fontes, o que evitar, pastas, referências). Um medidor mostra o quanto o briefing está completo. |
+| 🎛️ **Painel de Produção** | Escolhe em cartões: plataforma, duração, acabamento, **tipo de locução** (sua voz, voz clonada local, voz sintética grátis, voz premium ou sem locução), estilo da voz, trilha, efeitos, estilo visual, ritmo, legendas, uso de IA e ajustes finos. A opção ★ **Recomendado** vem marcada pelo briefing. Opções com custo ou instalação avisam antes. |
+| 🧠 **Arquitetura dos Agentes** | Vê a esteira inteira — o Diretor e os 20 agentes organizados por fase — com quem está trabalhando agora, o que cada um recebe e o que entrega. |
+| 🏭 **Produção** | Acompanha a linha do tempo das etapas, vê as prévias e clica em **Aprovar** ou **Ajustar** (com comentário). |
+| 📦 **Entregas** | Assiste e baixa os vídeos finais em cada formato. |
+
+As escolhas viram o arquivo `painel.json`, que **todos os agentes seguem**. Mudou de ideia no meio do caminho? Mude no painel: o Diretor refaz só as etapas afetadas.
+
+Sem navegador ou sem Node.js, o mesmo painel aparece como botões dentro do chat.
 
 ## Como funciona — a esteira de produção
 
@@ -110,6 +131,7 @@ Cada produção ganha uma pasta própria, com uma ficha de controle (`MANIFESTO.
 ```
 producoes/2026-12-08_reels-produtividade/
 ├── MANIFESTO.md            ← ficha de controle do Diretor
+├── briefing.json  painel.json  estado.json   ← dados do Painel de Criação
 ├── 00_briefing/  01_referencias/  02_roteiro/  03_direcao-de-arte/
 ├── 04_storyboard/  05_voz/  06_corte/  07_midia/  08_animacao/
 ├── 09_legendas/  10_som/  11_qa/
@@ -174,6 +196,7 @@ Este projeto nasceu de uma auditoria de segurança dos 22 projetos de origem. Po
 - 🗂️ **Seus arquivos originais são somente leitura:** tudo é feito em cópias dentro de `producoes/`.
 - 🔑 **Chaves de API** só por variável de ambiente ou `.env` seu — nunca gravadas no projeto.
 - 🧩 **Sem gatilhos automáticos:** o plugin não tem hooks, servidores MCP nem binários. Só texto, modelos e scripts legíveis.
+- 🖥️ **Painel 100% local:** o Painel de Criação é um servidor Node pequeno e legível (`painel/servidor.mjs`, sem dependências) que só roda quando você abre um painel, escuta apenas em `127.0.0.1`, exige um código de acesso aleatório e não faz nenhuma conexão para fora. Ele só lê e grava dentro da pasta da produção.
 - ⚖️ **Licenças respeitadas:** música, fontes e mídia passam por checagem de licença; referências servem para estudar técnica, nunca para copiar.
 
 ## Estrutura do repositório
@@ -183,7 +206,8 @@ Este projeto nasceu de uma auditoria de segurança dos 22 projetos de origem. Po
 agents/             20 agentes especialistas
 skills/diretor/     o Diretor: esteira, rotas, motores, mensagens e modelos
 skills/<agente>/    biblioteca técnica de cada agente (guias e scripts)
-commands/           /filmaster e /status
+commands/           /filmaster, /painel e /status
+painel/             Painel de Criação (servidor local + página com abas)
 tools/              agentes.py (ficha técnica) + gerar.py (gera agentes e skills)
 NOTICE.md           créditos e licenças de terceiros
 ```
@@ -196,6 +220,8 @@ Os agentes são gerados a partir de uma ficha única. Para mudar um agente, edit
 python tools/gerar.py
 claude plugin validate .
 ```
+
+O `gerar.py` também atualiza o mapa da aba **Arquitetura dos Agentes** (`painel/agentes.json`).
 
 ## Créditos
 

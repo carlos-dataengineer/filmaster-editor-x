@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Marketplace do FILMASTER_EDITOR X: estúdio de vídeo com agentes para Claude Code.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "filmaster-editor-x",
       "source": "./",
       "description": "Diretor + 20 agentes especialistas para criar e editar vídeos de alta qualidade, do Reels ao anúncio com padrão de cinema.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "carlos-dataengineer"
       },

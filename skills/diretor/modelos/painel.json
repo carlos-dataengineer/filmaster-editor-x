@@ -1,0 +1,35 @@
+{
+  "versao": 1,
+  "confirmado_em": "AAAA-MM-DD",
+  "formato": {
+    "plataformas": ["reels_tiktok_shorts_9x16"],
+    "formatos_saida": ["1080x1920"],
+    "duracao_s": 30,
+    "acabamento": "rapido | conteudo | anuncio_cinema | remontagem",
+    "aprovacoes": ["corte_final"]
+  },
+  "voz_e_som": {
+    "locucao": "voz_gravada | gravar_agora | voz_clonada_local | voz_sintetica_local | voz_premium | sem_locucao",
+    "estilo_locucao": "energetica | conversa | calma | documental | trailer | nao_se_aplica",
+    "timbre": "masculina | feminina | neutra | nao_se_aplica",
+    "velocidade": "lenta | natural | rapida",
+    "trilha": "energetica | emocional | corporativa | tensao | musica_do_usuario | sem_trilha",
+    "efeitos_sonoros": "sutis | medios | intensos | nenhum"
+  },
+  "visual": {
+    "estilo": "referencia | minimalista_premium | tech_escuro | editorial_papel | cinematografico | divertido | corporativo",
+    "ritmo": "calmo | dinamico | frenetico",
+    "legendas": "palavra_a_palavra | frase_por_linha | palavras_chave | sem_legenda",
+    "midia_ia": "nao_usar | so_imagens | imagens_e_videos | caso_a_caso"
+  },
+  "ajustes_finos": {
+    "intensidade_motion": "leve | media | alta",
+    "cor_destaque": "marca | dourado | violeta | vermelho | verde | <HEX>",
+    "posicao_legenda": "centro_baixo | centro | topo",
+    "estilo_cta": "cartao_final | texto_seta | falado_texto | sutil"
+  },
+  "ajustes_livres": [],
+  "recomendado_vs_escolhido": {
+    "_comentario": "para cada campo em que o usuário trocou a recomendação: campo -> [recomendado, escolhido]"
+  }
+}

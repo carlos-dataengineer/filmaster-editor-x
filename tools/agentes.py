@@ -65,7 +65,7 @@ AGENTES = [
   quando="Etapa 03 — Rotas Conteúdo, Anúncio e Remontagem; na Rota Rápida, só um mini guia de estilo.",
   entradas=["`MARCA.md`, `BRIEF-DE-MOTION.md`, `REFERENCIAS.md`, `ROTEIRO.md`"],
   passos=[
-   "Escolha um conceito visual com `motion-art-direction` e descreva-o em 2 frases.",
+   "Parta do painel (`visual.estilo`, `ajustes_finos.cor_destaque`) e escolha o conceito visual com `motion-art-direction`; descreva-o em 2 frases.",
    "Defina paleta com `color-motion` (fundo, texto, destaque, alerta) com contraste mínimo 4.5:1 para texto.",
    "Defina tipografia (títulos, legenda, números) e grade de composição com `shot-composition` (margens seguras para 9:16: 250 px em cima e embaixo para a interface das redes).",
    "Defina o movimento com `animation-principles` e as regras de gosto: curvas de easing, durações padrão (entrada, saída, ênfase), springs, quando usar corte seco.",
@@ -100,7 +100,7 @@ AGENTES = [
   entradas=["`ROTEIRO.md` aprovado", "Áudio gravado pelo usuário (se houver)", "Preferência de voz no briefing"],
   passos=[
    "Se o usuário gravou: copie o áudio para `05_voz/`, normalize (-16 LUFS para redes), remova ruído leve e respirações longas com `ffmpeg`.",
-   "Se for gerar voz: proponha ao Diretor as opções (A) VoiceStudio local, se o usuário tiver instalado; (B) `hyperframes tts` local; (C) serviço pago (ElevenLabs etc.) — cada uma precisa de autorização.",
+   "Siga o painel (`voz_e_som.locucao`, `estilo_locucao`, `timbre`, `velocidade`): voz gravada → trate o áudio; voz clonada/sintética local → VoiceStudio ou `hyperframes tts`; voz premium → serviço pago (ElevenLabs etc.). Instalação ou serviço externo só com autorização; sem locução → registre \"não se aplica\".",
    "Aperte o ritmo: pausas acima de 0,35 s viram 0,2 s; nada de repetições.",
    "Transcreva com tempos por palavra (faster-whisper/Whisper local, ou `hyperframes transcribe`) e salve `narracao.json`.",
    "Ouça/verifique a duração final e compare com o alvo do roteiro."],
@@ -118,7 +118,7 @@ AGENTES = [
    "Copie os brutos para `06_corte/bruto/` (nunca mexa nos originais) e transcreva com tempos por palavra.",
    "Rode o método `cut-silences` (silêncio acima de ~0,35 s sai, com respiro de 80–120 ms).",
    "Rode o método `cut-mistakes`: gaguejos, palavras repetidas, frases recomeçadas — fica sempre a última tomada boa.",
-   "Com `short-form-edit`, monte a ordem: gancho primeiro, cortes para ritmo, planos de 2–4 s, punch-ins de zoom alternados (100% ↔ 115%) para quebrar planos longos.",
+   "Com `short-form-edit`, monte a ordem no ritmo do painel (`visual.ritmo`: calmo 5–6 s, dinâmico 3–4 s, frenético 1–2 s por plano): gancho primeiro, punch-ins de zoom alternados (100% ↔ 115%) para quebrar planos longos.",
    "Gere `EDL.md` (lista de cortes: origem, entrada, saída, motivo) e o `corte.mp4` em qualidade intermediária.",
    "Gere a transcrição final já no tempo do corte (`transcricao.json`) para legendas e animação."],
   entregas=["`corte.mp4`", "`transcricao.json` (tempo do corte)", "`EDL.md`", "`ENTREGA.md`"],
@@ -133,7 +133,7 @@ AGENTES = [
   entradas=["`STORYBOARD.md`, `ESTILO.md`, `tokens.json`", "Pastas de mídia do usuário"],
   passos=[
    "Liste o que falta por cena e o que já existe nas pastas do usuário (use primeiro o que ele tem).",
-   "Para cada item, escolha a fonte mais segura: (1) arquivo do usuário, (2) banco livre (CC0/licença permissiva), (3) geração por IA — só com autorização e chave do usuário.",
+   "Respeite `visual.midia_ia` do painel (não usar / só imagens / imagens e vídeos / caso a caso). Para cada item, escolha a fonte mais segura: (1) arquivo do usuário, (2) banco livre (CC0/licença permissiva), (3) geração por IA — só com autorização e chave do usuário.",
    "Escreva prompts com `generative-media-director`: estilo de `ESTILO.md`, proporção, duração, câmera, luz, sem marcas de terceiros.",
    "Para separar pessoa/produto do fundo, use `object-separation` (SAM 2 local; instalação só com autorização).",
    "Padronize: resolução, fps, cor; nomeie `cena-<id>_<descricao>.<ext>` em `07_midia/assets/`.",
@@ -152,7 +152,7 @@ AGENTES = [
   passos=[
    "Leia `motion-doctrine` ANTES de compor qualquer cena (é a lei de movimento do motor).",
    "Crie o projeto em `08_animacao/projeto/` com `npx hyperframes init` (com `HYPERFRAMES_NO_TELEMETRY=1` e `DO_NOT_TRACK=1`; instalação só com autorização).",
-   "Monte cena por cena seguindo `plano-de-cenas.json`; use blocos do `hyperframes-registry` quando servirem e adapte aos `tokens.json`.",
+   "Monte cena por cena seguindo `plano-de-cenas.json` e a intensidade de motion e o estilo de CTA do painel; use blocos do `hyperframes-registry` quando servirem e adapte aos `tokens.json`.",
    "Transições: use as costuras de `cut-the-curve` e as regras de `seam-craft` (velocidade casada entre cenas).",
    "Para showreel/peça premium, aplique o método `motion-reel` (sincronia com batida, cortes no tempo da música).",
    "Rode `npx hyperframes lint` e gere prévia em baixa (`previa.mp4`) + quadros-chave em PNG para o Diretor."],
@@ -168,7 +168,7 @@ AGENTES = [
   entradas=["`plano-de-cenas.json`, `STORYBOARD.md`, `tokens.json`", "`corte.mp4`/`narracao.wav`, `transcricao.json`", "`07_midia/assets/`"],
   passos=[
    "Se o usuário já tem projeto Remotion, trabalhe nele (em uma cópia/branch); senão crie em `08_animacao/projeto/` com `npx create-video@latest` (com autorização).",
-   "Transforme `tokens.json` em um arquivo de tema e `plano-de-cenas.json` em `<Sequence>`s com `from`/`durationInFrames`.",
+   "Transforme `tokens.json` em um arquivo de tema e `plano-de-cenas.json` em `<Sequence>`s com `from`/`durationInFrames`, na intensidade de motion e no estilo de CTA do painel.",
    "Anime com `spring()`/`interpolate()` seguindo as curvas do `ESTILO.md`; nada de animação baseada em CSS/tempo real.",
    "Mídia em `public/` com `staticFile()`; vídeo com `<OffthreadVideo>`; áudio com `<Audio>`.",
    "Gere quadros-chave com `npx remotion still` e uma prévia em escala reduzida (`--scale=0.5`).",
@@ -277,7 +277,7 @@ AGENTES = [
   entradas=["`transcricao.json` ou `narracao.json`", "`ROTEIRO.md` (palavras-chave e negativas)", "`ESTILO.md`, `tokens.json`"],
   passos=[
    "Corrija a transcrição (nomes, marcas, números) comparando com o roteiro.",
-   "Escolha o modelo com `captions-overlay`: drop (palavra a palavra), rail (linha) ou embed (integrada à cena).",
+   "Siga o painel (`visual.legendas`, `ajustes_finos.posicao_legenda`) e aplique o modelo de `captions-overlay`: drop (palavra a palavra), rail (linha) ou embed (integrada à cena).",
    "Agrupe em blocos de 1–3 palavras (rede social) ou até 6 (conteúdo), sem quebrar nomes compostos.",
    "Destaque palavras-chave (cor de destaque dos tokens) e negativas (cor de alerta).",
    "Aplique no projeto do motor e salve `legendas.json` (palavra, início, fim, estilo) e um `.srt` para as plataformas."],
@@ -292,7 +292,7 @@ AGENTES = [
   quando="Etapa 10 — depois que a duração da imagem está fechada.",
   entradas=["`previa.mp4` e `plano-de-cenas.json`", "`narracao.wav`/áudio do corte", "Trilha do usuário (se houver)"],
   passos=[
-   "Escreva a `CUE-SHEET.md`: cada transição/destaque com o som, o tempo e o volume (método `sound-design`).",
+   "Siga o painel (`voz_e_som.trilha`, `efeitos_sonoros`) e escreva a `CUE-SHEET.md`: cada transição/destaque com o som, o tempo e o volume (método `sound-design`).",
    "Gere efeitos com o motor `sfx-engine` (procedural, sem direitos de terceiros) ou use bancos com licença livre conferida.",
    "Trilha: do usuário ou de banco livre com licença registrada; recorte e ajuste o tempo com `beat-sync-editing` (cortes na batida).",
    "Mixe: voz -16 LUFS integrado, trilha 18–22 dB abaixo da voz (ducking), efeitos sem mascarar a fala, pico ≤ -1 dBTP.",
@@ -310,7 +310,7 @@ AGENTES = [
   passos=[
    "Gere folhas de contato em cada batida (`review-loop`) e olhe quadro a quadro os pontos críticos: gancho, transições, revelação, CTA.",
    "Rode as verificações técnicas com `ffprobe`: resolução, fps, duração, codec, loudness, pico, faixas de áudio.",
-   "Aplique os `quality-gates`: retenção (gancho ≤ 2 s, mudança visual 2–6 s), legenda (sincronia, ortografia, margens), marca (cores/fontes dos tokens), som (fala inteligível).",
+   "Confira se a peça segue o `painel.json` e o briefing (formato, duração, locução, estilo, ritmo, legendas, trilha, CTA). Aplique os `quality-gates`: retenção (gancho ≤ 2 s, mudança visual 2–6 s), legenda (sincronia, ortografia, margens), marca (cores/fontes dos tokens), som (fala inteligível).",
    "Classifique cada problema: **bloqueia** (precisa corrigir) ou **melhoria** (opcional) e diga qual agente corrige.",
    "Dê o veredito: APROVADO ou CORRIGIR (máx. 2 rodadas)."],
   entregas=["`RELATORIO-QA.md` (veredito + tabela: problema · tempo · gravidade · agente responsável)", "`folhas-de-contato/`", "`ENTREGA.md`"],
@@ -326,7 +326,7 @@ AGENTES = [
   passos=[
    "Renderize no motor em qualidade máxima (HyperFrames: `npx hyperframes render` com telemetria desligada; Remotion: `npx remotion render` com CRF baixo).",
    "Combine imagem e `trilha-mix.wav` se o motor não fez isso.",
-   "Exporte cada formato com `reel-export`: 9:16 1080×1920, 1:1 1080×1080, 4:5 1080×1350, 16:9 1920×1080 — reenquadrando, não esticando.",
+   "Exporte os formatos de `formato.plataformas` do painel com `reel-export`: 9:16 1080×1920, 1:1 1080×1080, 4:5 1080×1350, 16:9 1920×1080 — reenquadrando, não esticando.",
    "Codificação para redes: H.264 High, yuv420p, 30 fps, AAC 48 kHz 320 kbps, `+faststart`; versão master em alta taxa (ou ProRes) se pedida.",
    "Gere capa (thumbnail) do melhor quadro e a `FICHA-TECNICA.md` (arquivos, formatos, duração, tamanho, loudness)."],
   entregas=["`<nome>_9x16.mp4` (e demais formatos)", "`capa.png`", "`FICHA-TECNICA.md`", "`ENTREGA.md`"],
