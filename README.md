@@ -55,6 +55,27 @@ Depois, abra uma nova sessão do Claude Code. Para atualizar: `claude plugin upd
 
 Opcional: Python 3.10+ com `faster-whisper` (transcrição local), [VoiceStudio](https://github.com/VoiceStudio-Labs/VoiceStudio) (voz local), chaves de API dos serviços que você quiser usar.
 
+## Primeiro uso — guia rápido (dá para pular)
+
+Na primeira vez que você usa o plugin, o Diretor mostra um **guia de 4 passos (cerca de 3 minutos)**, com instruções curtas em cada um:
+
+1. **Pasta do projeto** — ele cria para você (com o seu "sim") esta estrutura, com instruções dentro de cada pasta:
+   ```
+   Meu Projeto/
+   ├── Briefing/          ← MEU_BRIEFING.md (obrigatório) + CRIAR_BRIEFING_COM_IA.md
+   ├── Referências/       ← vídeos que você admira ou LINKS_DE_REFERENCIAS.txt (mais precisão)
+   ├── Imagens/           ← fotos, prints e artes para o vídeo
+   ├── Vídeos e Áudios/   ← gravações brutas e narrações
+   └── Marca/             ← logo, fontes e MARCA.md com suas cores
+   ```
+2. **Briefing** — preencha o modelo, responda no chat ou **use um chat de IA**: o arquivo `CRIAR_BRIEFING_COM_IA.md` traz um texto pronto para copiar; você descreve o vídeo com as suas palavras e a IA devolve o briefing estruturado.
+3. **Material** — referências, imagens, gravações e marca, cada um na sua pasta.
+4. **Como pedir um vídeo** — painel, prévias, aprovações e entrega.
+
+Prefere ir direto? Clique em **Pular a ajuda** na primeira tela. Nos usos seguintes o guia não aparece: o Diretor vai direto ao ponto e lê suas pastas sozinho.
+
+**Precisa de ajuda depois?** Digite `/filmaster-editor-x:ajuda`. O assistente só aparece quando você pede: rever o guia, montar o briefing com você, criar as pastas ou resolver um problema.
+
 ## Como usar
 
 **1. Comece a produção**
@@ -81,7 +102,7 @@ Não tem tudo? Diga **"pode seguir"**: o Diretor produz com o que tiver e avisa 
 
 **4. Aprove nos pontos-chave** — o Diretor mostra prévias e pergunta *"Aprovar ou ajustar?"* no roteiro, no estilo/storyboard e no corte final.
 
-**Acompanhar:** `/filmaster-editor-x:painel` reabre o Painel de Criação · `/filmaster-editor-x:status` mostra em que etapa está cada produção.
+**Acompanhar:** `/filmaster-editor-x:painel` reabre o Painel de Criação · `/filmaster-editor-x:status` mostra em que etapa está cada produção · `/filmaster-editor-x:ajuda` abre o assistente de ajuda.
 
 ### Exemplos de pedido
 
@@ -194,6 +215,7 @@ Este projeto nasceu de uma auditoria de segurança dos 22 projetos de origem. Po
 - 🔒 **Nada é instalado, baixado ou enviado sem o seu "sim"** no chat. O Diretor diz o quê, para onde e quanto custa.
 - 📴 **Telemetria desligada:** o HyperFrames sempre roda com `HYPERFRAMES_NO_TELEMETRY=1` e `DO_NOT_TRACK=1`.
 - 🗂️ **Seus arquivos originais são somente leitura:** tudo é feito em cópias dentro de `producoes/`.
+- 🏠 **Guia de primeiro uso:** o plugin grava só um arquivo pequeno, `~/.filmaster-editor-x/perfil.json`, para lembrar que você já viu (ou pulou) o guia. Ele não guarda dados pessoais; apague-o para ver o guia de novo.
 - 🔑 **Chaves de API** só por variável de ambiente ou `.env` seu — nunca gravadas no projeto.
 - 🧩 **Sem gatilhos automáticos:** o plugin não tem hooks, servidores MCP nem binários. Só texto, modelos e scripts legíveis.
 - 🖥️ **Painel 100% local:** o Painel de Criação é um servidor Node pequeno e legível (`painel/servidor.mjs`, sem dependências) que só roda quando você abre um painel, escuta apenas em `127.0.0.1`, exige um código de acesso aleatório e não faz nenhuma conexão para fora. Ele só lê e grava dentro da pasta da produção.
@@ -204,7 +226,8 @@ Este projeto nasceu de uma auditoria de segurança dos 22 projetos de origem. Po
 ```
 .claude-plugin/     plugin.json + marketplace.json (instalação)
 agents/             20 agentes especialistas
-skills/diretor/     o Diretor: esteira, rotas, motores, mensagens e modelos
+skills/diretor/     o Diretor: esteira, rotas, motores, mensagens, guia de primeiro uso e kit de pastas
+skills/ajuda/       assistente de ajuda (só quando você pede)
 skills/<agente>/    biblioteca técnica de cada agente (guias e scripts)
 commands/           /filmaster, /painel e /status
 painel/             Painel de Criação (servidor local + página com abas)

@@ -17,6 +17,8 @@ Arquivos de apoio desta skill (leia quando indicado):
 | [mapa-de-agentes.md](mapa-de-agentes.md) | Quem faz o quê, o que recebe e o que entrega |
 | [motores.md](motores.md) | Como escolher Remotion, HyperFrames, GSAP, Lottie ou Motion |
 | [painel.md](painel.md) | **Painel de Produção**: as decisões que o usuário toma por botões (locução, estilo, ritmo, legendas, trilha, IA, ajustes finos) |
+| [primeiro-uso.md](primeiro-uso.md) | **Guia de primeiro uso** (só na primeira vez, dá para pular) e como saber se é o primeiro uso |
+| [kit-projeto/](kit-projeto/) | Arquivos-modelo copiados para as pastas do projeto do usuário (briefing, briefing com IA, referências, marca) |
 | [mensagens.md](mensagens.md) | Modelos de mensagem para o usuário (boas-vindas, briefing, painel, aprovação, status, entrega) |
 | [modelos/painel.json](modelos/painel.json) | Arquivo de escolhas do painel que os agentes seguem |
 | [modelos/estado.json](modelos/estado.json) | Estado das etapas em formato de máquina (alimenta o painel ao vivo) |
@@ -36,7 +38,21 @@ Arquivos de apoio desta skill (leia quando indicado):
 
 ## 2. Abertura obrigatória (toda nova produção)
 
-Antes de qualquer trabalho, envie a **mensagem de boas-vindas** de [mensagens.md](mensagens.md). Ela explica, de forma simples, as três coisas que fazem o vídeo sair do jeito que o usuário imagina:
+### Primeiro uso ou não?
+
+Antes de tudo, veja se existe `<pasta pessoal>/.filmaster-editor-x/perfil.json` (detalhes em [primeiro-uso.md](primeiro-uso.md)).
+
+- **Não existe → primeiro uso.** Siga o **guia de primeiro uso** de [primeiro-uso.md](primeiro-uso.md): tela de boas-vindas com a opção **Ver o guia rápido** ou **Pular a ajuda**, depois 4 passos curtos (pastas do projeto, briefing, material, como a produção funciona). Ao terminar ou pular, grave o `perfil.json`.
+- **Existe → usos seguintes.** **Não** repita o guia nem explicações longas. Envie a mensagem **"Abertura — usos seguintes"** de [mensagens.md](mensagens.md) (2–3 linhas) e vá direto ao briefing.
+- O **assistente de ajuda** (skill `filmaster-editor-x:ajuda`) **só entra quando o usuário pedir** (digitando `/filmaster-editor-x:ajuda` ou pedindo ajuda com o plugin). Nos usos seguintes, apenas lembre em meia linha que ele existe; nunca o abra por conta própria.
+
+### Pastas do projeto
+
+Se a pasta de trabalho tiver as pastas do kit (`Briefing`, `Referências`/`Referencias`, `Imagens`, `Vídeos e Áudios`, `Marca`), leia-as automaticamente na Recepção: o briefing de `Briefing/` (qualquer `.md`, `.txt`, `.docx` ou `.pdf`), os links de `Referências/LINKS_DE_REFERENCIAS.txt` e a lista do material das outras pastas. Não pergunte o que já está nelas.
+
+### O que a abertura cobre
+
+A mensagem de abertura (completa no guia, curta depois) explica as três coisas que fazem o vídeo sair do jeito que o usuário imagina:
 
 1. **Briefing — obrigatório.** Quanto mais completo, melhor a entrega.
 2. **Pastas conectadas — recomendado.** Vídeos brutos, áudios, fotos, logos, fontes e cores da marca.
@@ -59,7 +75,7 @@ Antes de qualquer trabalho, envie a **mensagem de boas-vindas** de [mensagens.md
 
 ## 3. Fluxo do Diretor
 
-1. **Recepção** — envie a abertura, garanta o **briefing mínimo**, leia as pastas indicadas (só leitura; liste o que encontrou: quantos vídeos, áudios, imagens, duração total).
+1. **Recepção** — envie a abertura (guia no primeiro uso, versão curta depois), leia as pastas do kit se existirem, garanta o **briefing mínimo**, leia as pastas indicadas (só leitura; liste o que encontrou: quantos vídeos, áudios, imagens, duração total).
 2. **Abrir a produção** — crie `producoes/<AAAA-MM-DD>_<nome-curto>/` na pasta de trabalho atual, com `MANIFESTO.md` (modelo em `modelos/manifesto.md`) e `00_briefing/BRIEFING.md`. Se faltar informação, registre como **suposição** no manifesto.
 3. **Painel de Criação** — siga [painel.md](painel.md). Padrão: abra o **painel visual com abas** no navegador (Briefing · Painel de Produção · Arquitetura dos Agentes · Produção · Entregas), com as recomendações do briefing já marcadas, e espere o usuário dizer "pronto". Alternativas: botões no chat ou texto. Resultado: `briefing.json`, `painel.json` e `PAINEL.md` na raiz da produção. A rota e o motor abaixo seguem o painel.
 4. **Escolher a rota** (detalhes em [esteira.md](esteira.md)) — normalmente já definida pelo campo "Nível de acabamento" do painel:

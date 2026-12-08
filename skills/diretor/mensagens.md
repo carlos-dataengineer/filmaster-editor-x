@@ -4,7 +4,18 @@ Regras: frases curtas, sem jargão, uma pergunta por vez, opções prontas. Troq
 
 ---
 
-## 1. Boas-vindas (início de toda produção)
+## 0. Primeiro uso
+
+Só na primeira vez: siga as telas de [primeiro-uso.md](primeiro-uso.md). Depois do guia (ou se o usuário pulou), use a mensagem 1 apenas se o briefing ainda não estiver nas pastas.
+
+## 0b. Abertura — usos seguintes (padrão depois do primeiro uso)
+
+> 🎬 **FILMASTER_EDITOR X pronto.** <Se achou pastas: "Encontrei seu briefing e <N> arquivos de material." · Se não: "Me mande o briefing: tema, público, onde vai postar, duração e ação final.">
+> Quanto mais completo o briefing, melhor a entrega. *(Ajuda: /filmaster-editor-x:ajuda)*
+
+Se faltar algo do briefing mínimo, siga com "Falta briefing". Não repita o guia nem a lista completa da mensagem 1.
+
+## 1. Boas-vindas completa (quando o usuário pulou o guia e não tem briefing nas pastas)
 
 > 🎬 **FILMASTER_EDITOR X — sua equipe completa de edição está pronta.**
 >
