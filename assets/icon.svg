@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="FILMASTER_EDITOR X">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14121F"/>
+      <stop offset="1" stop-color="#2A1F4D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5C451"/>
+      <stop offset="1" stop-color="#E08A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- claquete -->
+  <g transform="translate(40 58)">
+    <g transform="rotate(-12 0 40)">
+      <rect x="0" y="22" width="176" height="30" rx="6" fill="#F4F1FA"/>
+      <path d="M22 22 L44 52 M66 22 L88 52 M110 22 L132 52 M154 22 L176 46" stroke="#14121F" stroke-width="12"/>
+    </g>
+    <rect x="0" y="62" width="176" height="112" rx="12" fill="#F4F1FA"/>
+    <!-- X dourado -->
+    <path d="M58 84 L118 152 M118 84 L58 152" stroke="url(#gold)" stroke-width="20" stroke-linecap="round"/>
+  </g>
+</svg>

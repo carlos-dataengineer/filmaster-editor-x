@@ -1,0 +1,8 @@
+node_modules/
+producoes/
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+Thumbs.db

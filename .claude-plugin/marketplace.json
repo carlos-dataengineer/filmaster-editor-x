@@ -1,0 +1,26 @@
+{
+  "name": "filmaster-editor-x",
+  "owner": {
+    "name": "carlos-dataengineer",
+    "url": "https://github.com/carlos-dataengineer"
+  },
+  "metadata": {
+    "description": "Marketplace do FILMASTER_EDITOR X: estúdio de vídeo com agentes para Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "filmaster-editor-x",
+      "source": "./",
+      "description": "Diretor + 20 agentes especialistas para criar e editar vídeos de alta qualidade, do Reels ao anúncio com padrão de cinema.",
+      "version": "1.0.0",
+      "author": {
+        "name": "carlos-dataengineer"
+      },
+      "homepage": "https://github.com/carlos-dataengineer/filmaster-editor-x",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["video", "motion-graphics", "agentes"]
+    }
+  ]
+}
